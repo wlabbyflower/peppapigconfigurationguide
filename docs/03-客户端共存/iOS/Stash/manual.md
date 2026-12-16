@@ -28,7 +28,7 @@
 
 服务器地址：127.0.0.1
 
-端口：31086
+端口：31085（混合端口，SOCKS5 / HTTP 均可；旧版独立 SOCKS5 端口为 31086）
 
 ![image-20251124152005346](https://lzc-playground-1301583638.cos.ap-chengdu.myqcloud.com/guidelines/395/image-20251124152005346.png?imageSlim)
 
