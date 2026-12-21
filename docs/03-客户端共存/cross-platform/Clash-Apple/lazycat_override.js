@@ -17,7 +17,7 @@ function main(config) {
   const proxyName = "Lazycat Client";
   const groupName = "Lazycat";
 
-  // 懒猫客户端 Proxy 模式提供的本地 SOCKS5 代理。
+  // 懒猫客户端 Proxy 模式提供的本地混合端口（SOCKS5 / HTTP 均支持）。
   const lazycatProxy = {
     name: proxyName,
     type: "socks5",

@@ -55,12 +55,12 @@
 | 别名 | `懒猫 socks` | `懒猫 http` |
 | 网络协议 | `Socks5` | `HTTP` |
 | 地址 | `127.0.0.1` | `127.0.0.1` |
-| 端口 | `31086` | `31085` |
+| 端口 | `31085` | `31085` |
 | 用户名 / 密码 | 留空 | 留空 |
 | 其他设置 | Over-TLS 关闭 | IP Mode 选择 `IPv4 & IPv6` |
 
 <p>
-  <img src="https://pic1.imgdb.cn/i/034UCnIFrghSC7b4EYVGw5.jpg" alt="本地 Socks5 节点：127.0.0.1，端口 31086，Over-TLS 关闭" width="320" />
+  <img src="https://pic1.imgdb.cn/i/034UCnIFrghSC7b4EYVGw5.jpg" alt="本地 Socks5 节点示例（旧版截图为 31086，现在混合端口填 31085），Over-TLS 关闭" width="320" />
   <img src="https://pic1.imgdb.cn/i/034UCnIDcaOpCtMBQTj0lu.jpg" alt="本地 HTTP 节点：127.0.0.1，端口 31085，IP Mode 为 IPv4 & IPv6" width="320" />
 </p>
 
@@ -74,6 +74,8 @@
 | 策略类型 | `url-test` |
 | Test-URL | `http://www.gstatic.com/generate_204` |
 | 添加节点 | `懒猫 socks`、`懒猫 http` |
+
+> `31085` 为混合端口，Socks5 和 HTTP 节点都填 `31085` 即可（旧版本客户端可能显示独立 Socks 端口 `31086`，以「网络模式」页面显示为准）。
 
 添加两个节点后，点击右上角的 **✓** 保存。
 
@@ -102,10 +104,10 @@
 **完成以上全部 Loon 配置后，再操作懒猫微服客户端。**
 
 1. 打开 **懒猫微服客户端**，进入 **微服管理 → 网络模式**。
-2. 将网络模式从 **VPN** 切换为 **Proxy**。截图中的端口为 `http:31085`、`socks:31086`，与前面创建的两个本地节点对应。
+2. 将网络模式从 **VPN** 切换为 **Proxy**。端口以页面显示为准：新版为混合端口 `31085`（HTTP / SOCKS5 均支持），旧版截图中的 `http:31085`、`socks:31086` 同样可用。
 3. **从后台完全关闭懒猫微服客户端，再重新打开**，使网络模式生效。
 
-<img src="https://pic1.imgdb.cn/item/6936bc4a2a4ee13cb951c8d1.png" alt="懒猫微服网络模式：选择 Proxy，HTTP 端口 31085，Socks 端口 31086；修改后需重启客户端" width="320" />
+<img src="https://pic1.imgdb.cn/item/6936bc4a2a4ee13cb951c8d1.png" alt="懒猫微服网络模式旧版截图：选择 Proxy，HTTP 端口 31085，Socks 端口 31086；新版为混合端口 31085，修改后需重启客户端" width="320" />
 
 完成后，保持 **Loon 开启**，尝试从懒猫微服客户端外部打开微服应用，确认可以正常访问。
 

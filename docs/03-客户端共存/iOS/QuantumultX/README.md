@@ -22,9 +22,9 @@
 2、找到`[server local]`
 
 ```yaml
-socks5和http,任选其一（优先socks5）,或者都写
+31085 为混合端口，支持 HTTP 和 SOCKS5，任选其一即可（旧版本独立 SOCKS5 端口为 31086）：
 [server local]
-socks5=127.0.0.1:31086,fast-open=false,udp-relay=false,tag=lazycat
+socks5=127.0.0.1:31085,fast-open=false,udp-relay=false,tag=lazycat
 http=127.0.0.1:31085,fast-open=false,udp-relay=false,tag=lazycat
 ```
 

@@ -1,5 +1,8 @@
 // Define main function
 function main(config) {
+  // ── 进程匹配（确保 PROCESS-NAME 防回环规则生效）───────────────────────────
+  config["find-process-mode"] = "strict";
+
   // ── sniffer ──────────────────────────────────────────────────────────────
   if (!config.sniffer) config.sniffer = {};
 
@@ -84,9 +87,10 @@ function main(config) {
   const lazycatProxyName = "懒猫微服";
   const lazycatGroupName = "懒猫微服策略";
 
+  // 懒猫客户端 Proxy 模式混合端口（HTTP / SOCKS5 均支持）
   const lazycatProxy = {
     name: lazycatProxyName,
-    type: "http",
+    type: "socks5",
     server: "127.0.0.1",
     port: 31085,
   };
@@ -143,16 +147,21 @@ function main(config) {
 
   // ── rules ─────────────────────────────────────────────────────────────────
   const newRules = [
-    // 懒猫自身进程必须直连，避免代理回环
+    // 懒猫自身进程必须直连，避免代理回环（兼容 Linux / macOS）
+    "PROCESS-NAME,lzc-core,DIRECT",
+    "PROCESS-NAME,lzc-client-desktop,DIRECT",
+    "PROCESS-NAME,lzc-core-helper,DIRECT",
+    "PROCESS-NAME,cdeplugin,DIRECT",
     "PROCESS-NAME,懒猫微服,DIRECT",
     "PROCESS-NAME,lzc-core.darwin,DIRECT",
 
-    // 指定域名走可选策略组
-    // 在客户端里面可以选择 DIRECT 或 懒猫微服
-    "DOMAIN,appstore.api.lazycat.cloud,DIRECT",
-    "DOMAIN,dl.lazycat.cloud,DIRECT",
+    // 懒猫公网云端服务域名必须直连，切勿转发回 127.0.0.1:31085 造成回环
+    "DOMAIN-SUFFIX,lazycat.cloud,DIRECT",
+    "DOMAIN-SUFFIX,lazycatmicroserver.com,DIRECT",
+
+    // 仅盒子内网域名与内网 IPv6 网段走可选策略组（DIRECT 或 懒猫微服）
     `DOMAIN-SUFFIX,heiyu.space,${lazycatGroupName}`,
-    `DOMAIN-SUFFIX,lazycat.cloud,${lazycatGroupName}`,
+    `IP-CIDR6,fc03:1136:3800::/40,${lazycatGroupName},no-resolve`,
   ];
 
   if (!Array.isArray(config.rules)) {

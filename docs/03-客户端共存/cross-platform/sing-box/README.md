@@ -45,7 +45,7 @@
       "type": "socks",
       "tag": "lazycat-socks",
       "server": "127.0.0.1",
-      "server_port": 31086,
+      "server_port": 31085,
       "version": "5",
       "network": "tcp",
       "udp_over_tcp": false

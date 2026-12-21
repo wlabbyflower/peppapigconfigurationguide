@@ -73,14 +73,16 @@ https://raw.githubusercontent.com/wlabbyflower/peppapigconfigurationguide/refs/h
 找到 `[Proxy]` 分区，在其中添加以下两行：
 
 ```ini
-LazyCat-Socks5 = socks5, 127.0.0.1, 31086
+LazyCat-Socks5 = socks5, 127.0.0.1, 31085
 LazyCat-HTTP = http, 127.0.0.1, 31085
 ```
 
 | 节点名称 | 协议 | 地址 | 端口 |
 | --- | --- | --- | --- |
-| `LazyCat-Socks5` | `socks5` | `127.0.0.1` | `31086` |
+| `LazyCat-Socks5` | `socks5` | `127.0.0.1` | `31085` |
 | `LazyCat-HTTP` | `http` | `127.0.0.1` | `31085` |
+
+> `31085` 为混合端口，SOCKS5 和 HTTP 都可以使用（旧版独立 SOCKS5 端口为 `31086`，以「网络模式」页面显示为准）。
 
 ### 3. 添加 LC 策略组
 
@@ -122,7 +124,7 @@ https://raw.githubusercontent.com/wlabbyflower/peppapigconfigurationguide/refs/h
 
 打开 **懒猫微服客户端**，进入 **微服管理 → 网络模式**，将 **VPN** 切换为 **Proxy**。
 
-截图中的端口为 `http:31085`、`socks:31086`，与前面配置的两个本地节点对应。
+端口以页面显示为准：新版为混合端口 `31085`（HTTP / SOCKS5 均支持），旧版截图中的 `http:31085`、`socks:31086` 同样可用。
 
 **切换后，从后台完全关闭懒猫微服客户端，再重新打开，使网络模式生效。**
 
